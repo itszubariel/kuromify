@@ -1,0 +1,98 @@
+[
+  {
+    "class": "WeatherW",
+    "label": "Kuromi Weather",
+    "preview": "weather",
+    "cells": [
+      3,
+      2
+    ]
+  },
+  {
+    "class": "BatteryW",
+    "label": "Kuromi Battery",
+    "preview": "battery",
+    "cells": [
+      3,
+      2
+    ]
+  },
+  {
+    "class": "CalendarW",
+    "label": "Kuromi Calendar",
+    "preview": "calendar",
+    "cells": [
+      3,
+      2
+    ]
+  },
+  {
+    "class": "MoonW",
+    "label": "Kuromi Moon Phase",
+    "preview": "moon-phase",
+    "cells": [
+      2,
+      2
+    ]
+  },
+  {
+    "class": "ClockW",
+    "label": "Kuromi World Clock",
+    "preview": "world-clock",
+    "cells": [
+      2,
+      2
+    ]
+  },
+  {
+    "class": "StepsW",
+    "label": "Kuromi Steps",
+    "preview": "steps",
+    "cells": [
+      2,
+      2
+    ]
+  },
+  {
+    "class": "MusicW",
+    "label": "Kuromi Music",
+    "preview": "music",
+    "cells": [
+      2,
+      2
+    ],
+    "layout": "w_music",
+    "actions": [
+      "com.kuromi.live.M_PREV",
+      "com.kuromi.live.M_PLAY",
+      "com.kuromi.live.M_NEXT"
+    ]
+  },
+  {
+    "class": "PhotosW",
+    "label": "Dot Photos",
+    "preview": "dot-photos",
+    "cells": [
+      2,
+      2
+    ]
+  },
+  {
+    "class": "ScreenTimeW",
+    "label": "Kuromi Screen Time",
+    "preview": "screen-time",
+    "cells": [
+      2,
+      2
+    ]
+  },
+  {
+    "class": "EarbudsW",
+    "label": "Kuromi Earbuds",
+    "preview": "earbuds",
+    "cells": [
+      2,
+      2
+    ]
+  }
+]
