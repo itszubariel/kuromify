@@ -46,6 +46,21 @@ MUSIC_LAYOUT = (
 )
 
 
+def stack_layout(margin):
+    left, top, right, bottom = margin
+    return (
+        f'<?xml version="1.0" encoding="utf-8"?>\n<FrameLayout {apk.NS} android:layout_width="match_parent" android:layout_height="match_parent">\n'
+        '    <StackView android:id="@+id/stack" android:layout_width="match_parent" android:layout_height="match_parent" android:loopViews="true" '
+        f'android:layout_marginLeft="{left}dp" android:layout_marginTop="{top}dp" android:layout_marginRight="{right}dp" android:layout_marginBottom="{bottom}dp" />\n'
+        "</FrameLayout>\n"
+    )
+
+
+ITEM_LAYOUT = (
+    f'<?xml version="1.0" encoding="utf-8"?>\n<FrameLayout {apk.NS} android:layout_width="match_parent" android:layout_height="match_parent">\n'
+    '    <ImageView android:id="@+id/img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" />\n'
+    "</FrameLayout>\n"
+)
 PAGED_LAYOUT = (
     f'<?xml version="1.0" encoding="utf-8"?>\n<FrameLayout {apk.NS} android:layout_width="match_parent" android:layout_height="match_parent">\n'
     '    <ImageView android:id="@+id/img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" />\n'
@@ -79,11 +94,13 @@ def manifest(items):
     return (
         f'<?xml version="1.0" encoding="utf-8"?>\n<manifest {apk.NS} package="{PACKAGE}">\n'
         f'    <uses-sdk android:minSdkVersion="{apk.MIN_SDK}" android:targetSdkVersion="{apk.TARGET_SDK}" />\n{perms}\n'
+        '    <queries>\n        <package android:name="com.nothing.weather" />\n        <package android:name="com.google.android.deskclock" />\n        <intent>\n            <action android:name="android.intent.action.MAIN" />\n            <category android:name="android.intent.category.LAUNCHER" />\n        </intent>\n    </queries>\n'
         '    <application android:label="Kuromi Widgets" android:hasCode="true">\n'
         f"{receivers}"
         '        <service android:name=".MediaListener" android:label="Kuromi Widgets" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">\n'
         '            <intent-filter>\n                <action android:name="android.service.notification.NotificationListenerService" />\n            </intent-filter>\n'
         "        </service>\n"
+        '        <service android:name=".StackService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />\n'
         "    </application>\n</manifest>\n"
     )
 
@@ -98,14 +115,16 @@ def places_java():
     path = "places.json" if os.path.exists("places.json") else "places.example.json"
     with open(path) as f:
         data = json.load(f)
-    names = ", ".join(f'"{c["name"]}"' for c in data["cities"])
+    cities = ", ".join(f'"{c["name"]}"' for c in data["cities"])
     spots = ", ".join("{%s, %s}" % (c["lat"], c["lon"]) for c in data["cities"])
+    names = ", ".join(f'"{c["name"]}"' for c in data["clocks"])
+    zones = ", ".join(f'"{c["zone"]}"' for c in data["clocks"])
     return (
         "package com.kuromi.live;\n\nclass Places {\n"
-        f"    static final String[] CITY = {{{names}}};\n"
+        f"    static final String[] CITY = {{{cities}}};\n"
         f"    static final double[][] AT = {{{spots}}};\n"
-        f'    static final String CLOCK_NAME = "{data["clock"]["name"]}";\n'
-        f'    static final String CLOCK_ZONE = "{data["clock"]["zone"]}";\n'
+        f"    static final String[] CLOCK_NAME = {{{names}}};\n"
+        f"    static final String[] CLOCK_ZONE = {{{zones}}};\n"
         "}\n"
     )
 
@@ -133,6 +152,12 @@ def build(out_dir):
         f.write(MUSIC_LAYOUT)
     with open(os.path.join(root, "res", "layout", "w_paged.xml"), "w") as f:
         f.write(PAGED_LAYOUT)
+    for meta in items:
+        if "margin" in meta:
+            with open(os.path.join(root, "res", "layout", "w_" + meta["class"].lower() + ".xml"), "w") as f:
+                f.write(stack_layout(meta["margin"]))
+    with open(os.path.join(root, "res", "layout", "w_item.xml"), "w") as f:
+        f.write(ITEM_LAYOUT)
     photos.frame_overlay().save(os.path.join(root, "res", "drawable-nodpi", "photo_frame.png"))
     with open(os.path.join(root, "AndroidManifest.xml"), "w") as f:
         f.write(manifest(items))
