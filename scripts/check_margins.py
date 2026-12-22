@@ -9,7 +9,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from android import static
 
 SHAPES = {
-    "dot_smile": ("rounded", 160),
     "dot_clock": ("scallop", 0),
     "dot_star": ("circle", 0),
     "dot_frame": ("circle", 0),
