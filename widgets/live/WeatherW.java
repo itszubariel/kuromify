@@ -13,7 +13,7 @@ import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class WeatherW extends PagedW {
+public class WeatherW extends StackW {
     static final String[] CITY = Places.CITY;
     static final double[][] AT = Places.AT;
     static final String API = "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5";
@@ -22,6 +22,7 @@ public class WeatherW extends PagedW {
     int cells() { return 3; }
     long every() { return 20 * 60 * 1000L; }
     int pageCount(Context c) { return CITY.length; }
+    String app() { return "com.nothing.weather"; }
 
     void prepare(Context c) {
         SharedPreferences sp = c.getSharedPreferences("weather", 0);
