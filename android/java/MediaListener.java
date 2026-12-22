@@ -1,5 +1,6 @@
 package com.kuromi.live;
 
+import android.app.AlarmManager;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -41,12 +42,15 @@ public class MediaListener extends NotificationListenerService {
                 if (minutes % 5 == 0) {
                     poke(StepsW.class);
                     poke(ScreenTimeW.class);
+                    poke(AlarmW.class);
                 }
                 if (minutes % 20 == 0) poke(WeatherW.class);
             } else if (Intent.ACTION_DATE_CHANGED.equals(a) || Intent.ACTION_TIMEZONE_CHANGED.equals(a)) {
                 poke(CalendarW.class);
                 poke(MoonW.class);
                 poke(ClockW.class);
+            } else if (AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED.equals(a)) {
+                poke(AlarmW.class);
             } else if (Intent.ACTION_BATTERY_CHANGED.equals(a)) {
                 int level = i.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
                 boolean plugged = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0;
@@ -79,6 +83,7 @@ public class MediaListener extends NotificationListenerService {
         f.addAction(Intent.ACTION_DATE_CHANGED);
         f.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         f.addAction(Intent.ACTION_BATTERY_CHANGED);
+        f.addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED);
         registerReceiver(pulse, f);
         ((AudioManager) getSystemService(Context.AUDIO_SERVICE)).registerAudioDeviceCallback(audio, null);
         msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
@@ -117,7 +122,7 @@ public class MediaListener extends NotificationListenerService {
             PlaybackState s = pick.getPlaybackState();
             String t = md == null ? null : md.getString(MediaMetadata.METADATA_KEY_TITLE);
             String a = md == null ? null : md.getString(MediaMetadata.METADATA_KEY_ARTIST);
-            if (t != null && t.length() > 0) e.putString("title", t).putString("artist", a == null ? "" : a);
+            if (t != null && t.length() > 0) e.putString("title", t).putString("artist", a == null ? "" : a).putString("pkg", pick.getPackageName());
             e.putBoolean("playing", s != null && s.getState() == PlaybackState.STATE_PLAYING);
         }
         e.apply();
