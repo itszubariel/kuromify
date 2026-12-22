@@ -36,6 +36,8 @@ public abstract class K extends AppWidgetProvider {
     boolean handle(Context c, Intent i) { return false; }
 
     int width() { return cells() == 3 ? 840 : 540; }
+    int height() { return 540; }
+    float corner() { return 0.2f; }
 
     @Override
     public void onReceive(final Context c, final Intent i) {
@@ -62,10 +64,10 @@ public abstract class K extends AppWidgetProvider {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, getClass()));
         if (ids.length == 0) return;
-        int w = width(), h = 540;
+        int w = width(), h = height();
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
-        if (framed()) body(cv, w, h);
+        if (framed()) body(cv, w, h, corner());
         draw(c, cv, w, h);
         for (int id : ids) {
             RemoteViews rv = new RemoteViews(c.getPackageName(), res(c, layout(), "layout"));
@@ -138,9 +140,9 @@ public abstract class K extends AppWidgetProvider {
         return s.trim() + "..";
     }
 
-    static void body(Canvas cv, int w, int h) {
+    static void body(Canvas cv, int w, int h, float corner) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        float r = h * 0.2f;
+        float r = h * corner;
         RectF rf = new RectF(2, 2, w - 2, h - 2);
         p.setColor(BG);
         cv.drawRoundRect(rf, r, r, p);
