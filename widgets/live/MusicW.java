@@ -20,6 +20,11 @@ public class MusicW extends K {
     String layout() { return "w_music"; }
 
     void clicks(Context c, RemoteViews rv) {
+        String pkg = c.getSharedPreferences("music", 0).getString("pkg", "");
+        Intent open = pkg.length() == 0 ? null : c.getPackageManager().getLaunchIntentForPackage(pkg);
+        if (open != null)
+            rv.setOnClickPendingIntent(res(c, "img", "id"),
+                    PendingIntent.getActivity(c, 9, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         rv.setOnClickPendingIntent(res(c, "b0", "id"), pi(c, PREV));
         rv.setOnClickPendingIntent(res(c, "b1", "id"), pi(c, PLAY));
         rv.setOnClickPendingIntent(res(c, "b2", "id"), pi(c, NEXT));
