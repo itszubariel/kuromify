@@ -7,7 +7,7 @@ BUILD_TOOLS = os.path.join(SDK, "build-tools", os.environ.get("ANDROID_BUILD_TOO
 ANDROID_JAR = os.path.join(SDK, "platforms", os.environ.get("ANDROID_PLATFORM", "android-36"), "android.jar")
 NS = 'xmlns:android="http://schemas.android.com/apk/res/android"'
 KEYSTORE = "debug.keystore"
-MIN_SDK = "26"
+MIN_SDK = "31"
 TARGET_SDK = "35"
 
 
