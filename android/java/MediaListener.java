@@ -38,7 +38,6 @@ public class MediaListener extends NotificationListenerService {
             String a = i.getAction();
             if (Intent.ACTION_TIME_TICK.equals(a)) {
                 minutes++;
-                poke(ClockW.class);
                 if (minutes % 5 == 0) {
                     poke(StepsW.class);
                     poke(ScreenTimeW.class);
