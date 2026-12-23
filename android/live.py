@@ -46,6 +46,17 @@ MUSIC_LAYOUT = (
 )
 
 
+CLOCK_ITEM = (
+    f'<?xml version="1.0" encoding="utf-8"?>\n<FrameLayout {apk.NS} android:layout_width="match_parent" android:layout_height="match_parent">\n'
+    '    <ImageView android:id="@+id/img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" />\n'
+    '    <TextClock android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="top" '
+    'android:layout_marginTop="38dp" android:gravity="center" android:includeFontPadding="false" android:fontFamily="NDot57" android:textSize="41.5dp" />\n'
+    '    <TextClock android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="top" '
+    'android:layout_marginTop="81dp" android:gravity="center" android:includeFontPadding="false" android:fontFamily="NDot57" android:textAllCaps="true" android:textSize="9.6dp" />\n'
+    "</FrameLayout>\n"
+)
+
+
 def stack_layout(margin):
     left, top, right, bottom = margin
     return (
@@ -100,7 +111,6 @@ def manifest(items):
         '        <service android:name=".MediaListener" android:label="Kuromi Widgets" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">\n'
         '            <intent-filter>\n                <action android:name="android.service.notification.NotificationListenerService" />\n            </intent-filter>\n'
         "        </service>\n"
-        '        <service android:name=".StackService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />\n'
         "    </application>\n</manifest>\n"
     )
 
@@ -152,6 +162,8 @@ def build(out_dir):
         f.write(MUSIC_LAYOUT)
     with open(os.path.join(root, "res", "layout", "w_paged.xml"), "w") as f:
         f.write(PAGED_LAYOUT)
+    with open(os.path.join(root, "res", "layout", "w_clockitem.xml"), "w") as f:
+        f.write(CLOCK_ITEM)
     for meta in items:
         if "margin" in meta:
             with open(os.path.join(root, "res", "layout", "w_" + meta["class"].lower() + ".xml"), "w") as f:
